@@ -61,5 +61,5 @@ test('the gallery draws, steps to the next theme and searches', async ($, on) =>
   await mine.unmount()
 
   const bad = await $.tool.call({ tool: 'mcp__cc-themes-gallery__save_theme', name: 'X', base: 'dark', background: 'red', text: '#ffffff', accent: '#ff0000' } as never)
-  expect(String((bad as { result?: unknown }).result)).toContain('hex')
+  expect(String((bad as { deny?: string }).deny ?? (bad as { text?: string }).text)).toContain('hex')
 })

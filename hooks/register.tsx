@@ -248,12 +248,11 @@ export const register: Register = on => {
   on('tool.run', { tool: 'mcp__cc-themes-gallery__save_theme' }, async ($, e) => {
     const theme = readTheme(e)
     if (typeof theme === 'string') {
-      return { result: `The theme was not saved: ${theme}`, isError: true }
+      return { deny: `The theme was not saved: ${theme}` }
     }
     if (!checkCustom(theme)) {
       return {
-        result: 'The theme was not saved: the desktop app would not paint it, because its text does not stand out enough from its background. Pick a text color with more contrast and try again.',
-        isError: true,
+        deny: 'The theme was not saved: the desktop app would not paint it, because its text does not stand out enough from its background. Pick a text color with more contrast and try again.',
       }
     }
     await saveCustom($, [theme, ...custom.filter(one => one.id !== theme.id)].slice(0, 100))
