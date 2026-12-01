@@ -1,0 +1,15 @@
+{
+  "name": "cc-themes-gallery",
+  "description": "cc-themes-gallery: a visual theme picker for the Claude Code desktop app.",
+  "owner": {
+    "name": "Davide Bergamin",
+    "url": "https://github.com/davidebergamin"
+  },
+  "plugins": [
+    {
+      "name": "cc-themes-gallery",
+      "source": "./",
+      "description": "A visual theme picker for the Claude Code desktop app: 600+ themes with live previews, animated scenes, search, and your own themes made with Claude."
+    }
+  ]
+}

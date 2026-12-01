@@ -1,0 +1,25 @@
+{
+  "name": "cc-themes-gallery",
+  "version": "1.0.0",
+  "description": "A visual theme picker for the Claude Code desktop app: 600+ themes with live previews, animated scenes, search, and your own themes made with Claude.",
+  "author": {
+    "name": "Davide Bergamin",
+    "url": "https://github.com/davidebergamin"
+  },
+  "homepage": "https://github.com/davidebergamin/cc-themes-gallery",
+  "repository": "https://github.com/davidebergamin/cc-themes-gallery",
+  "license": "MIT",
+  "keywords": [
+    "themes",
+    "theme",
+    "desktop",
+    "colors",
+    "backdrop",
+    "customization",
+    "catppuccin",
+    "dracula",
+    "nord",
+    "base16"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}
