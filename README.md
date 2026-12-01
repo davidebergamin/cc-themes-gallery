@@ -31,13 +31,15 @@ So I wanted one place where I could *see* the themes first. Scroll, look, click,
 
 ## Install
 
+The plugin installs straight from this GitHub repository. It isn't in the official Claude plugin directory.
+
 In a Claude Code terminal session:
 
 ```
 /plugin install cc-themes-gallery --marketplace davidebergamin/cc-themes-gallery
 ```
 
-Answer `y` to add the marketplace, then press Enter to install it for your user.
+Claude Code asks whether to add this repository as a plugin source: answer `y`, then press Enter to install it for your user.
 
 From a shell:
 
@@ -45,7 +47,7 @@ From a shell:
 claude plugin install cc-themes-gallery --marketplace davidebergamin/cc-themes-gallery
 ```
 
-In the desktop app: click **+** next to the message box, then **Plugins**, **Add marketplace** with `davidebergamin/cc-themes-gallery`, then **Add plugin**.
+Then open the Claude Code desktop app and type `/themes`.
 
 ## Use it
 
