@@ -41,7 +41,6 @@ let custom: CustomTheme[] = []
 
 const HEX = /^#[0-9a-fA-F]{6}$/
 const TOOL = 'save_theme'
-const TOOL_FULL = 'mcp__cc-themes-gallery__save_theme'
 
 /** Checks what the model sent; answers the problem in words, or the theme. */
 const readTheme = (call: object): CustomTheme | string => {
@@ -246,7 +245,7 @@ export const register: Register = on => {
     return { text: await apply($, hit.slug) }
   })
 
-  on('tool.run', { tool: TOOL_FULL }, async ($, e) => {
+  on('tool.run', { tool: 'mcp__cc-themes-gallery__save_theme' }, async ($, e) => {
     const theme = readTheme(e)
     if (typeof theme === 'string') {
       return { result: `The theme was not saved: ${theme}`, isError: true }
