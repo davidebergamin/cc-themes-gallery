@@ -35,11 +35,15 @@ test('the gallery draws, steps to the next theme and searches', async ($, on) =>
     await ui.unmount()
   }
 
+  const paged = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  await paged.press({ key: 'page-next' })
+  expect((await paged.find({ type: 'Text', text: /· page 2 of/ }))?.text).toContain('page 2 of')
+  await paged.unmount()
+
   const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
   await ui.input({ key: 'search', text: 'catppuccin', kind: 'change' })
-  const count = await ui.find({ type: 'Text', text: /^[0-9]+ themes?$/ })
+  const count = await ui.find({ type: 'Text', text: /themes? · page/ })
   expect(count?.text.startsWith('0 ')).toBe(false)
-  await ui.press({ key: 'more' }).catch(() => undefined)
   await ui.unmount()
 
   const saved = await $.tool.call({

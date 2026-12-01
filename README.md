@@ -22,7 +22,7 @@ So I wanted one place where I could *see* the themes first. Scroll, look, click,
   - Catppuccin, Dracula, Nord, Tokyo Night, Gruvbox, Rosé Pine, Kanagawa, Everforest, Solarized and hundreds more from the Base16/Base24, ccthemes, White-label and Claude Skins collections
 - **Previews that tell themes apart.** Scenes show a small picture of the real scene. Color themes show their actual background, text, buttons and a strip of syntax colors.
 - **One click to apply.** It's saved, so new chats start in the same theme.
-- **Search and filters:** type a name, pick Light or Dark, or narrow by collection. The list keeps loading as you scroll.
+- **Search and filters:** type a name, pick Light or Dark, or narrow by collection. Themes come in pages of 8, so the pane stays fast.
 - **My themes.** Ask Claude something like *"make me a calm sunset theme for Claude Code"*. Claude designs it (colors, and an animated backdrop if you want one), saves it into **My themes** and applies it. Make as many as you like, switch between them, delete the ones you don't want.
 
 ## Install
@@ -69,7 +69,6 @@ Everything stays on your machine. The plugin makes no network requests. It store
 ## Good to know
 
 - Click the theme's **name** under its preview. Plugin panes can't make an image clickable yet, so the button is the target.
-- The pane draws up to 48 cards at a time. Use search or the collection filters to reach the rest.
 - Anthropic's interactive shader scenes (the ones that react to your pointer) aren't included. If you want those, install Anthropic's `theme-examples` plugin.
 - One theme wins at a time. If another theme plugin sets a theme too, the last one to run is what you see.
 

@@ -25,10 +25,8 @@ import {
 
 const PANE = 'cc-themes-gallery'
 const TITLE = 'Theme Gallery'
-// The list grows as the person scrolls; a pane carries only so much drawing,
-// so at most MAX_SHOWN cards are drawn at once (search and filters reach the rest).
-const STEP = 12
-const MAX_SHOWN = 48
+// Themes are shown a page at a time: quick to draw, and light enough for the pane.
+const PAGE_SIZE = 8
 
 type Mode = 'all' | 'light' | 'dark'
 
@@ -37,7 +35,7 @@ type Mode = 'all' | 'light' | 'dark'
 let current = DEFAULT_SLUG
 let mode: Mode = 'all'
 let source: Source | 'all' = 'all'
-let shownCount = STEP
+let page = 0
 let query = ''
 let custom: CustomTheme[] = []
 
@@ -104,14 +102,16 @@ const saveCustom = async ($: EngineInterface, list: CustomTheme[]) => {
 
 const redraw = ($: EngineInterface) => $.ui.invalidate('ui.render')
 
-const showMore = ($: EngineInterface) => {
-  shownCount = Math.min(shownCount + STEP, MAX_SHOWN)
+/** Goes to a page and brings the pane back to its top. */
+const goToPage = ($: EngineInterface, to: number) => {
+  page = to
   redraw($)
+  void $.ui.scroll({ in: PANE, to: 'start' }).catch(() => undefined)
 }
 
 /** A new filter or search starts the list again from the top. */
 const resetList = ($: EngineInterface) => {
-  shownCount = STEP
+  page = 0
   void $.ui.scroll({ in: PANE, to: 'start' }).catch(() => undefined)
 }
 const known = (slug: unknown): slug is string => typeof slug === 'string' && CATALOG.some(one => one.slug === slug)
@@ -273,8 +273,9 @@ export const register: Register = on => {
     const Svg = 'Svg' in table ? table.Svg : undefined
     const active = entryOf(current)
     const list = filtered()
-    const shown = list.slice(0, Math.min(shownCount, MAX_SHOWN))
-    const left = list.length - shown.length
+    const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE))
+    page = Math.min(page, pages - 1)
+    const shown = list.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE)
 
     const chip = (key: string, text: string, isOn: boolean, press: () => void) => (
       <Button key={key} label={text} variant={isOn ? 'primary' : undefined} dimColor={!isOn} onPress={press} />
@@ -391,7 +392,7 @@ export const register: Register = on => {
 
         <Box flexDirection="column" gap={1}>
           <Text dimColor>
-            {list.length} {list.length === 1 ? 'theme' : 'themes'}
+            {list.length} {list.length === 1 ? 'theme' : 'themes'} · page {page + 1} of {pages}
           </Text>
           <Box flexDirection="row" flexWrap="wrap" gap={1}>
             {shown.map(card)}
@@ -403,11 +404,11 @@ export const register: Register = on => {
                 : 'No theme matches these filters.'}
             </Text>
           )}
-          {left > 0 && shown.length < MAX_SHOWN && (
-            <Button key="more" label={`Show more (${left} left)`} onPress={() => showMore($)} />
-          )}
-          {left > 0 && shown.length >= MAX_SHOWN && (
-            <Text dimColor>{`${left} more: search or pick a collection to reach them.`}</Text>
+          {pages > 1 && (
+            <Box flexDirection="row" gap={1}>
+              <Button key="page-prev" label="‹ Previous page" dimColor={page === 0} onPress={() => goToPage($, Math.max(0, page - 1))} />
+              <Button key="page-next" label="Next page ›" variant="primary" dimColor={page >= pages - 1} onPress={() => goToPage($, Math.min(pages - 1, page + 1))} />
+            </Box>
           )}
         </Box>
 
@@ -416,15 +417,6 @@ export const register: Register = on => {
         </Text>
       </Box>
     )
-  })
-
-  // Loads the next cards as the person nears the bottom of the list.
-  on('ui.scroll', { requestId: PANE }, ($, e, next) => {
-    if (e.by > 0 && e.offset + e.bodyRows >= e.contentRows - Math.max(4, e.bodyRows / 2) && shownCount < MAX_SHOWN && shownCount < filtered().length) {
-      showMore($)
-    }
-
-    return next(e)
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
