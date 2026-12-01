@@ -44,7 +44,8 @@ const TOOL = 'save_theme'
 const TOOL_FULL = 'mcp__cc-themes-gallery__save_theme'
 
 /** Checks what the model sent; answers the problem in words, or the theme. */
-const readTheme = (input: Record<string, unknown>): CustomTheme | string => {
+const readTheme = (call: object): CustomTheme | string => {
+  const input = call as Record<string, unknown>
   const str = (k: string) => (typeof input[k] === 'string' ? (input[k] as string).trim() : undefined)
   const name = str('name')
   if (name === undefined || name === '' || name.length > 40) {
@@ -246,7 +247,7 @@ export const register: Register = on => {
   })
 
   on('tool.run', { tool: TOOL_FULL }, async ($, e) => {
-    const theme = readTheme(e as unknown as Record<string, unknown>)
+    const theme = readTheme(e)
     if (typeof theme === 'string') {
       return { result: `The theme was not saved: ${theme}`, isError: true }
     }
