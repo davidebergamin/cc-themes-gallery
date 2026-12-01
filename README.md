@@ -2,6 +2,10 @@
 
 **A visual theme picker for the Claude Code desktop app.** Browse 600+ themes with real previews, click one, and the whole app changes. You can also ask Claude to design a theme for you and it shows up in your own section of the gallery.
 
+[![cc-themes-gallery in action: opening the gallery with /themes and switching themes](docs/demo.gif)](docs/demo.mp4)
+
+*Click the animation for the full video.*
+
 ![Some of the themes in the gallery: animated scenes on top, color themes below](docs/gallery.png)
 
 ## Why I made this
