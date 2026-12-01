@@ -302,14 +302,14 @@ export const register: Register = on => {
           key={`card-${one.slug}`}
           flexDirection="column"
           gap={1}
-          width="100%"
+          width={256}
           padding={1}
           borderStyle="round"
           borderColor={isOn ? 'claude' : 'subtle'}
           hover={{ borderColor: 'claude' }}
         >
           {Svg !== undefined && preview !== undefined && (
-            <Svg source={preview} alt={`Preview of ${one.name}`} width={340} height={212} />
+            <Svg source={preview} alt={`Preview of ${one.name}`} width={240} height={150} />
           )}
           <Button
             key={one.slug}
@@ -346,7 +346,7 @@ export const register: Register = on => {
             NOW WEARING
           </Text>
           {Svg !== undefined && hero !== undefined && (
-            <Svg source={hero} alt={`Preview of ${active.name}`} width={340} height={212} />
+            <Svg source={hero} alt={`Preview of ${active.name}`} width={300} height={187} />
           )}
           <Text size="title" weight="bold">
             {active.name}
