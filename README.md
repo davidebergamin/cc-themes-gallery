@@ -2,7 +2,7 @@
 
 **A visual theme picker for the Claude Code desktop app.** Browse 600+ themes with real previews, click one, and the whole app changes. You can also ask Claude to design a theme for you and it shows up in your own section of the gallery.
 
-[![cc-themes-gallery in action: opening the gallery with /themes and switching themes](docs/demo.gif)](docs/demo.mp4)
+[![cc-themes-gallery in action: opening the gallery with /themes and switching themes](docs/demo.gif)](https://github.com/davidebergamin/cc-themes-gallery/releases/download/v1.0.0/demo.mp4)
 
 *Click the animation for the full video.*
 
@@ -67,6 +67,17 @@ It's a Claude Code mod: a small TypeScript module that runs inside Claude Code.
 - Color palettes only define a handful of colors, so the plugin builds the full set the desktop needs from them: page and card surfaces, readable text, accent and status colors. Before a theme is offered, it checks that the text stays readable. Palettes that are too low in contrast get their surfaces nudged until they pass.
 - Anthropic's scenes are full SVG drawings, too heavy to send once per card, so each card shows a 64×40 mosaic of the scene's first frame.
 - **My themes** are made through a tool the plugin gives Claude, `save_theme`. The plugin checks what Claude sends (valid colors, enough contrast, a backdrop that is pure vector with no scripts, images or links) before saving it.
+
+What each hook does:
+
+| Hook | What it does |
+|---|---|
+| `session.start` | registers `/themes` and the `save_theme` tool, and re-applies the theme you picked last |
+| `command.run` (`/themes` only) | opens the gallery, or switches theme by name, `next`, `prev` or `random` |
+| `tool.run` (`save_theme` only) | checks and saves a theme Claude made, then applies it. It never touches any other tool |
+| `ui.render` (its own pane and the backdrop) | draws the gallery and the theme's scene. It passes every other component through unchanged |
+
+The plugin makes no permission decisions and changes no settings.
 
 Everything stays on your machine. The plugin makes no network requests. It stores your chosen theme and your own themes in Claude Code's local plugin storage.
 

@@ -604,9 +604,26 @@ var THEME_INPUT_GROUPS = [
   ["fill-git-", "added modified"],
   ["text-git-", "added removed modified merged closed conflicting draft"]
 ], STOCK_THEME_INPUTS = {
-  light: "fffffffcfcfbf9f9f7f6f6f4f3f3f0f0efecedece8eae9e4e7e6e1e4e3dde1e0d9d2d1c7c3c2b7b4b3a8a5a49a97958d8987817b79746d6b675f5e5a52514e4544423838352c2c2a20201f1e1e1d1c1c1b1a1a191818171515151313131111110f0f0f0d0d0d0b0b0be7f1fbcde2fb86b6ef6da7ec3987e52a78d6184f950d366b03204203162c2a78d63987e5fffffffad6d6f09595ec7e7ee34948d03b3b8e26266419193c0e0ed03b3be34948ffffffcaeac773cb6d0ca30c00930000630007450611260f0093000ca30c0b0b0bf9dca4fab219eda100db9300734500512e00311a00fab219eda1000b0b0bdfdbfdb0a7f2a096eb8173e37161e04a3aa73227771d16497161e08173e3ffffff0b0b0bffffff1a86338b751c1e9e3ccd205498801f8e6bd9ff3a30c5621b737373",
+  light: [
+    "ffffff", "fcfcfb", "f9f9f7", "f6f6f4", "f3f3f0", "f0efec", "edece8", "eae9e4",
+    "e7e6e1", "e4e3dd", "e1e0d9", "d2d1c7", "c3c2b7", "b4b3a8", "a5a49a", "97958d",
+    "898781", "7b7974", "6d6b67", "5f5e5a", "52514e", "454442", "383835", "2c2c2a",
+    "20201f", "1e1e1d", "1c1c1b", "1a1a19", "181817", "151515", "131313", "111111",
+    "0f0f0f", "0d0d0d", "0b0b0b", "e7f1fb", "cde2fb", "86b6ef", "6da7ec", "3987e5",
+    "2a78d6", "184f95", "0d366b", "032042", "03162c", "2a78d6", "3987e5", "ffffff",
+    "fad6d6", "f09595", "ec7e7e", "e34948", "d03b3b", "8e2626", "641919", "3c0e0e",
+    "d03b3b", "e34948", "ffffff", "caeac7", "73cb6d", "0ca30c", "009300", "006300",
+    "074506", "11260f", "009300", "0ca30c", "0b0b0b", "f9dca4", "fab219", "eda100",
+    "db9300", "734500", "512e00", "311a00", "fab219", "eda100", "0b0b0b", "dfdbfd",
+    "b0a7f2", "a096eb", "8173e3", "7161e0", "4a3aa7", "322777", "1d1649", "7161e0",
+    "8173e3", "ffffff", "0b0b0b", "ffffff", "1a8633", "8b751c", "1e9e3c", "cd2054",
+    "98801f", "8e6bd9", "ff3a30", "c5621b", "737373",
+  ].join(""),
   darkFrom: 92,
-  dark: "32d74bffd01432d74bff2c56ffd014b796ffff6159fa832ea6a6a6"
+  dark: [
+    "32d74b", "ffd014", "32d74b", "ff2c56", "ffd014", "b796ff", "ff6159", "fa832e",
+    "a6a6a6",
+  ].join("")
 };
 
 var INPUT_ALIASES = {}, RETIRED_INPUTS = [

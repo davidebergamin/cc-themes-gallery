@@ -248,11 +248,12 @@ export const register: Register = on => {
   on('tool.run', { tool: TOOL_FULL }, async ($, e) => {
     const theme = readTheme(e as unknown as Record<string, unknown>)
     if (typeof theme === 'string') {
-      return { deny: `The theme was not saved: ${theme}` }
+      return { result: `The theme was not saved: ${theme}`, isError: true }
     }
     if (!checkCustom(theme)) {
       return {
-        deny: 'The theme was not saved: the desktop app would not paint it, because its text does not stand out enough from its background. Pick a text color with more contrast and try again.',
+        result: 'The theme was not saved: the desktop app would not paint it, because its text does not stand out enough from its background. Pick a text color with more contrast and try again.',
+        isError: true,
       }
     }
     await saveCustom($, [theme, ...custom.filter(one => one.id !== theme.id)].slice(0, 100))

@@ -9,7 +9,7 @@ cc-themes-gallery bundles work from these projects. Thank you to their authors.
 | 12 color palettes | `hooks/palettes.ts` (source `White-label`) | [jakubkrzysztofsikora/claude-theme](https://github.com/jakubkrzysztofsikora/claude-theme) | MIT |
 | 9 color palettes | `hooks/palettes.ts` (source `Claude Skins`) | [basicScandal/claude-skins](https://github.com/basicScandal/claude-skins) | MIT |
 | 534 Base16 / Base24 schemes | `hooks/palettes.ts` (sources `Base16`, `Base24`) | [tinted-theming/schemes](https://github.com/tinted-theming/schemes); each scheme's author is named in its file there | MIT |
-| Color builder | `hooks/make-colors.js`, `hooks/make-colors.d.ts` | Claude Code's plugin-authoring kit (Anthropic) | as shipped with Claude Code |
+| Color builder | `hooks/make-colors.js`, `hooks/make-colors.d.ts` | Claude Code's plugin-authoring kit (Anthropic); its built-in color table is reformatted as a list, same values | as shipped with Claude Code |
 
 Only the colors of each palette are used. They are reduced to a few seeds
 (background, text, accent, status colors) and turned into a desktop look.
