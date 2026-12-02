@@ -95,10 +95,47 @@ const readTheme = (call: object): CustomTheme | string => {
 
 const saveCustom = async ($: EngineInterface, list: CustomTheme[]) => {
   custom = list
+  customKey = JSON.stringify(list)
   setCustom(custom)
   await $.store.set('custom', custom)
   redraw($)
 }
+
+// What this chat last read from the store, so a change made in another chat shows up here too.
+let customKey = ''
+let syncing = false
+
+/**
+ * Brings this chat in line with the store: the theme picked last (in any chat)
+ * and the person's own themes. The store is shared by every chat; each chat
+ * keeps its own copy in memory, so without this an open chat keeps the theme
+ * it started with.
+ */
+const syncFromStore = async ($: EngineInterface): Promise<void> => {
+  if (syncing) {
+    return
+  }
+  syncing = true
+  try {
+    const kept = await $.store.get('custom')
+    const key = JSON.stringify(Array.isArray(kept) ? kept : [])
+    if (key !== customKey) {
+      customKey = key
+      custom = Array.isArray(kept) ? (kept as CustomTheme[]) : []
+      setCustom(custom)
+      redraw($)
+    }
+    const saved = await $.store.get('look')
+    const slug = known(saved) ? saved : DEFAULT_SLUG
+    if (slug !== current || !started) {
+      started = true
+      await apply($, slug)
+    }
+  } finally {
+    syncing = false
+  }
+}
+let started = false
 
 const redraw = ($: EngineInterface) => $.ui.invalidate('ui.render')
 
@@ -174,9 +211,6 @@ export const register: Register = on => {
       description: 'Open the theme gallery, or switch theme: /themes <name> | next | prev | random',
       argumentHint: 'name | next | prev | random',
     })
-    const kept = await $.store.get('custom')
-    custom = Array.isArray(kept) ? (kept as CustomTheme[]) : []
-    setCustom(custom)
 
     await $.tool.register({
       name: TOOL,
@@ -210,12 +244,25 @@ export const register: Register = on => {
       },
     })
 
-    const saved = await $.store.get('look')
-    await apply($, known(saved) ? saved : DEFAULT_SLUG)
+    started = false
+    await syncFromStore($)
+    // Another chat may pick a theme or save one later: check every few seconds.
+    $.clock.every(4000, () => {
+      void syncFromStore($).catch(error => $.ui.log(String(error)))
+    })
 
     if ((await $.store.get('gallery-intro-2')) !== true) {
       await $.store.set('gallery-intro-2', true)
       void $.ui.open({ id: PANE, title: TITLE })
+    }
+
+    return next(e)
+  })
+
+  // Each new turn in this chat also checks for a theme picked elsewhere.
+  on('turn.start', async ($, e, next) => {
+    if (e.agentId === undefined) {
+      await syncFromStore($).catch(error => $.ui.log(String(error)))
     }
 
     return next(e)
